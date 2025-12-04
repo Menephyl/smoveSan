@@ -501,7 +501,7 @@
         }
 
 
-        /* Seção Ebook */
+/* Seção Ebook Responsiva */
 #ebook {
   background: var(--dark-bg);
   color: var(--text-light);
@@ -539,7 +539,124 @@
   width: 160px;
   height: 220px;
   border-radius: 12px;
+  background: var(--gradient);
+  box-shadow: 0 10px 25px rgba(0,102,255,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--dark-bg);
+  font-size: 1rem;
 }
+
+.ebook-content h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.4rem;
+}
+
+.ebook-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
+  font-size: 1rem;
+}
+
+.ebook-content ul li {
+  margin-bottom: 0.4rem;
+}
+
+.ebook-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ebook-actions a {
+  display: inline-block;
+  padding: 0.9rem 1.6rem;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.ebook-actions a.download {
+  background: var(--gradient);
+  color: var(--text-light);
+  box-shadow: 0 10px 30px rgba(0,102,255,0.3);
+}
+
+.ebook-actions a.preview {
+  background: rgba(255,255,255,0.12);
+  color: var(--text-light);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .ebook-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .ebook-cover {
+    margin: 0 auto 1rem;
+    width: 140px;
+    height: 190px;
+    font-size: 0.9rem;
+  }
+
+  .ebook-content h3 {
+    font-size: 1.2rem;
+  }
+
+  .ebook-content ul {
+    font-size: 0.95rem;
+  }
+
+  .ebook-actions {
+    justify-content: center;
+  }
+
+  .ebook-actions a {
+    font-size: 0.95rem;
+    padding: 0.8rem 1.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #ebook h2 {
+    font-size: 1.8rem;
+  }
+
+  #ebook p {
+    font-size: 1rem;
+  }
+
+  .ebook-cover {
+    width: 120px;
+    height: 160px;
+    font-size: 0.85rem;
+  }
+
+  .ebook-content h3 {
+    font-size: 1.1rem;
+  }
+
+  .ebook-content ul {
+    font-size: 0.9rem;
+  }
+
+  .ebook-actions a {
+    font-size: 0.9rem;
+    padding: 0.7rem 1.2rem;
+  }
+}
+
+
+
+
     </style>
 </head>
 
@@ -599,70 +716,37 @@
             </div>
         </section>
 <!-- Seção Ebook -->
-<section id="ebook" style="background: #0a0e27; color: #ffffff; padding: 4rem 2rem;">
-  <div style="max-width: 900px; margin: 0 auto; text-align: center;">
-    <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem;">
-      Ganhe um ebook sobre nosso plano
-    </h2>
-    <p style="font-size: 1.2rem; color: rgba(255,255,255,0.85); margin-bottom: 2rem;">
-      Entenda a visão, metas e passos para transformar a mobilidade urbana com soluções inteligentes.
-    </p>
+<section id="ebook">
+  <div class="ebook-container" style="max-width: 900px; margin: 0 auto;">
+    <h2>Ganhe um ebook sobre nosso plano</h2>
+    <p>Entenda a visão, pilares e passos para transformar a mobilidade urbana com soluções inteligentes.</p>
 
-    <!-- Card do ebook -->
-    <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); 
-                border-radius: 16px; padding: 2rem; display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; 
-                backdrop-filter: blur(8px); box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
-      
-      <!-- Capa/Ícone -->
-      <div style="display: flex; align-items: center; justify-content: center;">
-        <div style="width: 160px; height: 220px; border-radius: 12px; 
-                    background: linear-gradient(135deg, #0066ff, #00d4aa); 
-                    box-shadow: 0 10px 25px rgba(0,102,255,0.25); 
-                    display: flex; align-items: center; justify-content: center;">
-          <span style="font-size: 1.1rem; font-weight: 700; color: #0a0e27;">
-            Ebook Plano
-          </span>
-        </div>
+    <div class="ebook-card">
+      <!-- Capa/ícone -->
+      <div class="ebook-cover">
+        <span>Ebook Plano</span>
       </div>
 
-      <!-- Conteúdo e botões -->
-      <div style="text-align: left;">
-        <h3 style="margin-bottom: 0.5rem;">Mobilidade Urbana: Estratégia e Implementação</h3>
-        <ul style="list-style: none; padding: 0; margin: 0 0 1.5rem 0;">
-          <li style="margin-bottom: 0.4rem;"><strong>Conteúdo:</strong> visão, pilares e exemplos</li>
-          <li style="margin-bottom: 0.4rem;"><strong>Formato:</strong> PDF leve e responsivo</li>
-          <li style="margin-bottom: 0.4rem;"><strong>Benefício:</strong> Entendimento aprofundado</li>
+      <!-- Conteúdo -->
+      <div class="ebook-content">
+        <h3>Mobilidade Urbana: Estratégia e Implementação</h3>
+        <ul>
+          <li><strong>Conteúdo:</strong> visão, pilares e exemplos</li>
+          <li><strong>Formato:</strong> PDF leve e responsivo</li>
+          <li><strong>Benefício:</strong> entendimento aprofundado</li>
         </ul>
 
-        <!-- Botões de ação -->
-        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-          <!-- Link com download -->
-          <a href="assets/ebook_plano.pdf" download 
-             style="display: inline-block; padding: 0.9rem 1.6rem; 
-                    background: linear-gradient(135deg, #0066ff, #00d4aa); 
-                    color: #ffffff; text-decoration: none; border-radius: 50px; 
-                    font-weight: 600; box-shadow: 0 10px 30px rgba(0,102,255,0.3);">
-            Baixe agora
-          </a>
-
-          <!-- Link direto (sem atributo download, útil para preview no navegador) -->
-          <a href="assets/ebook_plano.pdf" target="_blank" 
-             style="display: inline-block; padding: 0.9rem 1.6rem; 
-                    background: rgba(255,255,255,0.12); color: #ffffff; 
-                    text-decoration: none; border-radius: 50px; font-weight: 600; 
-                    border: 1px solid rgba(255,255,255,0.25);">
-            Abrir no navegador
-          </a>
+        <div class="ebook-actions">
+          <a class="download" href="assets/ebook_plano.pdf" download>Baixe agora</a>
+          <a class="preview" href="assets/ebook_plano.pdf" target="_blank">Abrir no navegador</a>
         </div>
       </div>
     </div>
 
-    <!-- Observação -->
-    <p style="margin-top: 1rem; font-size: 0.95rem; color: rgba(255,255,255,0.7);">
-      Se o download não iniciar, use “Abrir no navegador” e salve o arquivo manualmente.
-    </p>
+    <p class="ebook-note">Se o download não iniciar, use “Abrir no navegador” e salve o arquivo manualmente.</p>
   </div>
 </section>
+
         <section id="gallery" class="reveal">
             <h2 class="section-title">Mobilidade em <span class="gradient-text">Ação</span></h2>
             <p class="section-subtitle">Exemplos práticos de transformação urbana</p>
