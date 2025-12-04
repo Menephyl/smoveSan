@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="S-Move: Soluções inovadoras em mobilidade urbana. Transforme sua cidade com tecnologia sustentável e eficiente. Cadastre-se e faça parte da revolução da mobilidade.">
+    <meta name="keywords"
+        content="mobilidade urbana, S-Move, captura de leads, transporte sustentável, inovação urbana, smart cities, mobilidade inteligente">
+    <meta name="author" content="S-Move Mobilidade">
+    <meta property="og:title" content="S-Move - Revolução em Mobilidade Urbana">
+    <meta property="og:description"
+        content="Transforme a mobilidade da sua cidade com soluções tecnológicas e sustentáveis">
+    <meta property="og:type" content="website">
+    <title>S-Move - Revolução em Mobilidade Urbana | Cadastre-se</title>
+    <link rel="shortcut icon" href="./assets/870770.png" type="image.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0066ff;
+            --secondary-color: #00d4aa;
+            --dark-bg: #0a0e27;
+            --light-bg: #f8f9fa;
+            --text-dark: #1a1a1a;
+            --text-light: #ffffff;
+            --gradient: linear-gradient(135deg, #0066ff 0%, #00d4aa 100%);
+            --shadow: 0 10px 40px rgba(0, 102, 255, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(10, 14, 39, 0.98);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        #hero {
+            min-height: 100vh;
+            /* background: var(--dark-bg);  <-- remova ou comente esta linha */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 8rem 2rem 4rem;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 102, 255, 0.3) 0%, transparent 70%);
+            top: -250px;
+            right: -250px;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        #hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 212, 170, 0.2) 0%, transparent 70%);
+            bottom: -200px;
+            left: -200px;
+            animation: pulse 3s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 0.8;
+            }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-content .gradient-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: turquoise;
+            background-clip: text;
+            color: white !important;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--gradient);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(0, 102, 255, 0.4);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Videos Section */
+        #videos {
+            background: var(--light-bg);
+        }
+
+        .videos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .video-wrapper:hover {
+            transform: translateY(-5px);
+        }
+
+        .video-wrapper iframe,
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+        }
+
+        /* Images Gallery */
+        #gallery {
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            padding: 2rem;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Lead Form */
+        #cadastro {
+            background: var(--dark-bg);
+            color: var(--text-light);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Contact Section */
+        #contato {
+            background: var(--light-bg);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .contact-card a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            color: var(--text-light);
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+        }
+
+        .social-links {
+        
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .developer-credit {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .developer-credit a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .videos-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* Seção Ebook */
+#ebook {
+  background: var(--dark-bg);
+  color: var(--text-light);
+  padding: 4rem 2rem;
+}
+
+#ebook h2 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+#ebook p {
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.ebook-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.5rem;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.ebook-cover {
+  width: 160px;
+  height: 220px;
+  border-radius: 12px;
+}
+    </style>
+</head>
+
+<body>
+    <header id="header">
+        <nav>
+            <div class="logo">S-Move</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Início</a></li>
+                <li><a href="#videos">Vídeos</a></li>
+                <li><a href="#gallery">Galeria</a></li>
+                <li><a href="#cadastro">Cadastro</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" style="position: relative; height: 100vh; overflow: hidden;">
+
+            <!-- Vídeo de fundo -->
+            <video autoplay muted loop src="assets/carro_rodando.mp4" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+              object-fit: cover; z-index: 0; opacity: 0.8;">
+            </video>
+
+            <!-- Conteúdo por cima -->
+            <div class="hero-content"
+                style="position: relative; z-index: 1; color: white; text-align: center; padding: 50px;">
+                <h1>
+                    Transforme a <span class="gradient-text">Mobilidade Urbana</span>
+                </h1>
+                <p>Soluções inovadoras e sustentáveis para cidades mais inteligentes e conectadas</p>
+                <a href="https://smovemobilidade.com.br/cadastro/yj2yeqMPyfhJj7fw" class="cta-button" target="_blank"
+                    style="background: #000000; color: rgb(199, 195, 195); padding: 10px 20px; text-decoration: none; border-radius: 5px;">
+                    Cadastre-se Agora
+                </a>
+            </div>
+        </section>
+
+
+        <section id="videos" class="reveal">
+            <h2 class="section-title">Conheça Nossas <span class="gradient-text">Soluções</span></h2>
+            <p class="section-subtitle">Veja como estamos revolucionando a mobilidade urbana</p>
+            <div class="videos-container">
+                <div class="video-wrapper">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/l33OKmFUL8k?si=SvBeVehBZzqVA24L"
+                        title="YouTube video player" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="video-wrapper">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/_GSn0p-Dr20?si=t7s7h3DBteef-58w"
+                        title="YouTube video player" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+<!-- Seção Ebook -->
+<section id="ebook" style="background: #0a0e27; color: #ffffff; padding: 4rem 2rem;">
+  <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+    <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem;">
+      Ganhe um ebook sobre nosso plano
+    </h2>
+    <p style="font-size: 1.2rem; color: rgba(255,255,255,0.85); margin-bottom: 2rem;">
+      Entenda a visão, metas e passos para transformar a mobilidade urbana com soluções inteligentes.
+    </p>
+
+    <!-- Card do ebook -->
+    <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); 
+                border-radius: 16px; padding: 2rem; display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; 
+                backdrop-filter: blur(8px); box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
+      
+      <!-- Capa/Ícone -->
+      <div style="display: flex; align-items: center; justify-content: center;">
+        <div style="width: 160px; height: 220px; border-radius: 12px; 
+                    background: linear-gradient(135deg, #0066ff, #00d4aa); 
+                    box-shadow: 0 10px 25px rgba(0,102,255,0.25); 
+                    display: flex; align-items: center; justify-content: center;">
+          <span style="font-size: 1.1rem; font-weight: 700; color: #0a0e27;">
+            Ebook Plano
+          </span>
+        </div>
+      </div>
+
+      <!-- Conteúdo e botões -->
+      <div style="text-align: left;">
+        <h3 style="margin-bottom: 0.5rem;">Mobilidade Urbana: Estratégia e Implementação</h3>
+        <ul style="list-style: none; padding: 0; margin: 0 0 1.5rem 0;">
+          <li style="margin-bottom: 0.4rem;"><strong>Conteúdo:</strong> visão, pilares e exemplos</li>
+          <li style="margin-bottom: 0.4rem;"><strong>Formato:</strong> PDF leve e responsivo</li>
+          <li style="margin-bottom: 0.4rem;"><strong>Benefício:</strong> Entendimento aprofundado</li>
+        </ul>
+
+        <!-- Botões de ação -->
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <!-- Link com download -->
+          <a href="assets/ebook_plano.pdf" download 
+             style="display: inline-block; padding: 0.9rem 1.6rem; 
+                    background: linear-gradient(135deg, #0066ff, #00d4aa); 
+                    color: #ffffff; text-decoration: none; border-radius: 50px; 
+                    font-weight: 600; box-shadow: 0 10px 30px rgba(0,102,255,0.3);">
+            Baixe agora
+          </a>
+
+          <!-- Link direto (sem atributo download, útil para preview no navegador) -->
+          <a href="assets/ebook_plano.pdf" target="_blank" 
+             style="display: inline-block; padding: 0.9rem 1.6rem; 
+                    background: rgba(255,255,255,0.12); color: #ffffff; 
+                    text-decoration: none; border-radius: 50px; font-weight: 600; 
+                    border: 1px solid rgba(255,255,255,0.25);">
+            Abrir no navegador
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Observação -->
+    <p style="margin-top: 1rem; font-size: 0.95rem; color: rgba(255,255,255,0.7);">
+      Se o download não iniciar, use “Abrir no navegador” e salve o arquivo manualmente.
+    </p>
+  </div>
+</section>
+        <section id="gallery" class="reveal">
+            <h2 class="section-title">Mobilidade em <span class="gradient-text">Ação</span></h2>
+            <p class="section-subtitle">Exemplos práticos de transformação urbana</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assets/exemplo.jpg"
+                        alt="Ciclovia moderna em área urbana - mobilidade sustentável">
+                    <div class="gallery-overlay">
+                        <h3>Exemplo Prático</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/embreve.jpg"
+                        alt="Transporte público elétrico urbano - ônibus sustentável">
+                    <div class="gallery-overlay">
+                        <h3>Transporte Democrático </h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/vocenocontrole.jpg"
+                        alt="Smart city - cidade inteligente com tecnologia de mobilidade">
+                    <div class="gallery-overlay">
+                        <h3>Lucro para todos!</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cadastro" class="reveal">
+            <h2 style="text-align: center;">Faça Parte da <span class="gradient-text">Revolução!</span></h2>
+            <p class="section-subtitle">Cadastre-se e receba novidades exclusivas</p>
+            <div class="form-container">
+                <form id="leadForm">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefone">Telefone</label>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required>
+                    </div>
+                    <button type="submit" class="cta-button" style="width: 100%;">Enviar Cadastro</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="contato" class="reveal">
+            <h2 class="section-title">Entre em <span class="gradient-text">Contato</span></h2>
+            <p class="section-subtitle">Estamos prontos para atender você</p>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;"><img src="assets/whatsapp.png" alt="whatsapp" width="50px"></div>
+                    <h3>WhatsApp</h3>
+                    <a href="https://wa.me/553588579827" target="_blank">+55 35 8857-9827</a>
+                    <p style="margin-top: 0.5rem; color: #666;">Sanderson</p>
+                </div>
+                <div class="contact-card">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;"><img src="assets/instagram.png" alt="instagram" width="50px"></div>
+                    <h3>Instagram</h3>
+                    <a href="https://www.instagram.com/sanderson_san2013/" target="_blank">@sanderson_san2013</a>
+                </div>
+                <div class="contact-card">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;"><img src="assets/facebook.png" alt="facebook" width="50px"></div>
+                    <h3>Facebook</h3>
+                    <a href="https://www.facebook.com/sanderson.firmino.5" target="_blank">Sanderson Firmino</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="social-links ">
+            <a href="https://wa.me/553588579827" target="_blank" aria-label="WhatsApp"><img src="assets/zap.png" alt="whatsapp" width="30px"></a>
+            <a href="https://www.instagram.com/sanderson_san2013/" target="_blank" aria-label="Instagram"><img src="assets/ig2.png" alt="instagram" width="30px"></a>
+            <a href="https://www.facebook.com/sanderson.firmino.5" target="_blank" aria-label="Facebook"><img src="assets/face2.png" alt="facebook" width="30px"></a>
+        </div>
+        <p>&copy; 2025 Sanderson Firmino. Todos os direitos reservados.</p>
+        <div class="developer-credit">
+          Quer um site profissional? Fale com <a href="https://www.instagram.com/yan_menephyl_works" target="_blank">Yan Menephyl
+                Works</a>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(reveal => revealObserver.observe(reveal));
+
+        // Form submission
+        document.getElementById('leadForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const telefone = document.getElementById('telefone').value;
+
+            // Redirect to registration page
+            window.open('https://smovemobilidade.com.br/cadastro/yj2yeqMPyfhJj7fw', '_blank');
+
+            // Show success message
+            alert(`Obrigado, ${nome}! Você será redirecionado para completar seu cadastro.`);
+
+            // Reset form
+            e.target.reset();
+        });
+
+        // Phone mask
+        document.getElementById('telefone').addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length <= 11) {
+                value = value.replace(/^(\d{2})(\d)/g, '($1) $2');
+                value = value.replace(/(\d)(\d{4})$/, '$1-$2');
+                e.target.value = value;
+            }
+        });
+    </script>
+</body>
+
+</html>
